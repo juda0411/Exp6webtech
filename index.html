@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GST Calculator</title>
+    <!-- Include your custom CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <h1>GST Calculator</h1>
+
+        <div class="input-group">
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" value="20000" min="0">
+        </div>
+
+        <div class="input-group">
+            <label for="gst-percent">GST (%):</label>
+            <select id="gst-percent">
+                <option value="3" selected>3%</option>
+                <option value="5">5%</option>
+                <option value="12">12%</option>
+                <option value="18">18%</option>
+                <option value="28">28%</option>
+            </select>
+        </div>
+
+        <div class="results">
+            <p>Actual Amount: <span id="actual-amount">20000.00</span></p>
+            <p>GST: <span id="gst-amount">600.00</span></p>
+            <p>Total: <span id="total-amount">20600.00</span></p>
+        </div>
+
+        <button id="reset-button">Reset</button>
+    </div>
+
+    <!-- Download and save the jQuery library to your website folder -->
+    <script src="jquery-3.7.1.min.js"></script>
+    
+    <!-- Include your Jquery code inside another <script> tag -->
+    <script>
+        $(document).ready(function(){
+            // Initial calculation on page load
+            calculateGST();
+
+            // jQuery action for amount input change
+            $('#amount').on('input', function() {
+                calculateGST();
+            });
+
+            // jQuery action for GST percentage dropdown change
+            $('#gst-percent').on('change', function() {
+                calculateGST();
+            });
+
+            // jQuery action for Reset button click
+            $('#reset-button').on('click', function() {
+                $('#amount').val('20000');
+                $('#gst-percent').val('3');
+                calculateGST();
+            });
+
+            // Function to calculate and display GST values
+            function calculateGST() {
+                let amount = parseFloat($('#amount').val());
+                let gstRate = parseFloat($('#gst-percent').val());
+
+                if (isNaN(amount) || amount < 0) {
+                    amount = 0;
+                }
+
+                const gstValue = (amount * gstRate) / 100;
+                const totalAmount = amount + gstValue;
+
+                $('#actual-amount').text(amount.toFixed(2));
+                $('#gst-amount').text(gstValue.toFixed(2));
+                $('#total-amount').text(totalAmount.toFixed(2));
+            }
+        });
+    </script>
+</body>
+</html>
